@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>EBikeCompanion</string>
+	<key>CFBundleIdentifier</key>
+	<string>icu.mycampus.ebike</string>
+	<key>CFBundleName</key>
+	<string>EBikeCompanion</string>
+	<key>CFBundleDisplayName</key>
+	<string>电动车伴侣</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>MinimumOSVersion</key>
+	<string>16.0</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>用于连接蚂蚁保护板，自动读取电池电量、电压和电芯数据。</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>用于骑行时记录距离和速度。</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>bluetooth-central</string>
+		<string>location</string>
+	</array>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+</dict>
+</plist>
