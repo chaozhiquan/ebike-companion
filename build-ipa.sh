@@ -7,6 +7,10 @@ rm -rf Payload EBikeCompanion.app EBikeCompanion.ipa
 mkdir -p EBikeCompanion.app
 cp "$BIN_DIR/EBikeCompanion" EBikeCompanion.app/
 cp Info.plist EBikeCompanion.app/
+# 编译启动屏（缺了它系统会按老款小屏尺寸缩放，出现上下黑边）
+if [ -f LaunchScreen.storyboard ]; then
+  xcrun ibtool --errors --warnings --notices --compile EBikeCompanion.app/LaunchScreen.storyboardc LaunchScreen.storyboard
+fi
 # SwiftPM 资源包（如车辆图），存在时一并装入
 for b in "$BIN_DIR"/*.bundle; do
   [ -e "$b" ] && cp -R "$b" EBikeCompanion.app/
