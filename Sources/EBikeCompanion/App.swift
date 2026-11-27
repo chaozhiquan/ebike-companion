@@ -12,6 +12,7 @@ struct EBikeCompanionApp: App {
                 .environmentObject(store)
                 .environmentObject(ble)
                 .environmentObject(ride)
+                .preferredColorScheme(.light)
         }
     }
 }

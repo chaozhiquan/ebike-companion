@@ -69,10 +69,11 @@ struct HomeView: View {
             Button { showDevices = true } label: {
                 Image(systemName: "bluetooth")
                     .font(.system(size: 20, weight: .bold))
-                    .foregroundColor(.white)
+                    .foregroundColor(ble.connectedName != nil ? .white : Theme.brand)
                     .frame(width: 48, height: 48)
-                    .background(ble.connectedName != nil ? Theme.brand : Color.gray.opacity(0.55))
+                    .background(ble.connectedName != nil ? Theme.brand : Color.white)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .shadow(color: .black.opacity(0.08), radius: 5, y: 2)
             }
         }
     }
@@ -82,7 +83,7 @@ struct HomeView: View {
             if let info = socInfo {
                 HStack(alignment: .lastTextBaseline, spacing: 6) {
                     Text("\(info.soc)")
-                        .font(.system(size: 62, weight: .bold))
+                        .font(.system(size: 56, weight: .bold))
                         .foregroundColor(Theme.ink)
                     Text("%").font(.system(size: 20, weight: .medium))
                     Text("\(fmt(store.estimatedRangeKm(soc: info.soc)))km")
@@ -135,12 +136,12 @@ struct HomeView: View {
                 Image(uiImage: img)
                     .resizable()
                     .scaledToFit()
-                    .frame(height: 205)
+                    .frame(height: 185)
             } else {
                 Image(systemName: "bicycle")
                     .font(.system(size: 90))
                     .foregroundColor(.secondary)
-                    .frame(height: 205)
+                    .frame(height: 185)
             }
         }
     }
